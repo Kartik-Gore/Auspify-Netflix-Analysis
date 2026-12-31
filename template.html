@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netflix catalog study | Auspify</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#172635;font:16px/1.5 system-ui}main{width:min(1060px,94%);margin:32px auto}header,section{padding:clamp(18px,3vw,38px);border-radius:16px;background:white;margin:14px 0}header{background:#142639;color:white}small{font-size:12px;letter-spacing:2px;font-weight:750;color:#08756c}header small{color:#75d6c3}h1{font:normal clamp(34px,6vw,64px) Georgia;margin:12px 0}h2{margin:6px 0 15px;line-height:1.2}p{max-width:78ch;margin-bottom:0}a{color:#08675f}header a{color:white;margin-right:20px}nav{margin-top:24px}select{font:inherit;padding:5px;border:1px solid #acb9c1;border-radius:6px}article{display:grid;grid-template-columns:1fr 1fr;gap:14px}article section{margin:0;min-width:0}.row{display:grid;grid-template-columns: minmax(86px,36%) 1fr 52px;align-items:center;font-size:14px;margin:9px 0;gap:8px;font-variant-numeric:tabular-nums}.row b{text-align:right}.track{background:#eef2f3;border-radius:4px;overflow:hidden;display:flex;height:15px}i{display:block;background:#137b74}i+i{background:#ce582e}.mix{height:38px;margin:12px 0}.legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.legend b:first-child{color:#08756c}.legend b:last-child{color:#ad421e}button{background:white;border:1px solid #abb9bc;border-radius:6px;padding:6px 12px;cursor:pointer}li{margin:10px 0}footer{font-size:14px;padding:15px} @media(max-width:780px){article{display:block}article section{margin:14px 0}}@media print{section{break-inside:avoid}*{print-color-adjust:exact}}
+section{border-top:4px solid #137b74}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:22px 0}
+.stats div{padding:16px;background:#edf5f3;border-radius:10px}
+.stats strong{display:block;font-size:28px;color:#125451}
+h3{margin-bottom:6px}
+@media print{
+@page{size:A4;margin:14mm}
+main{width:100%;margin:0}body{background:white;font-size:15px}
+main>article{display:block}header{margin:0;padding:20px}header h1{font-size:36px}
+nav,footer,button,label,section a,.links{display:none}
+section{break-before:page;padding:20px 0;margin:0}
+#clean{break-before:auto;margin-top:24px}
+section:before{content:"AUSPIFY   /   NETFLIX CATALOG STUDY";display:block;color:#536573;font-size:12px;letter-spacing:2px;margin-bottom:25px}
+#clean:before{display:none}.row{margin:13px 0}.row span{overflow-wrap:anywhere}
+}
+@media screen and (max-width:780px){main,section,article,.row span{overflow-wrap:anywhere;min-width:0}button{margin-top:8px} .row{grid-template-columns:36% minmax(0,1fr) 50px}} </style>
+<main><header><small>AUSPIFY &nbsp; / &nbsp; PYTHON DATA ANALYSIS</small>
+<h1>Inside the Netflix catalog</h1>8,786 titles · Release years 1925–2021 · Last recorded addition September 25, 2021
+<nav><a href="#clean">Cleaning</a><a href="#mix">Format</a><a href="#geo">Country</a><a href="#trend">Year</a><a href="#audience">Audience</a><a href="#brief">Recommendations</a></nav></header>
+<section id="clean"><small>01 / DATA PREPARATION</small><h2>How 8,790 rows became 8,786 titles</h2>
+<div class="stats"><div><strong>8,790</strong>Source records</div><div><strong>4</strong>Duplicates removed</div><div><strong>8,786</strong>Unique IDs retained</div><div><strong>99.95%</strong>Rows retained</div></div><ol><li>Import all ten columns as text to preserve IDs and date-like titles.</li>
+<li>Replace “Not Given” with “Unknown” for 2,588 director entries and 287 country entries. Keep the movie named <em>Unknown</em>.</li>
+<li>Trim whitespace, including a trailing space in <em>Consequences</em>. Normalize type, rating and country labels and convert dates to YYYY-MM-DD.</li>
+<li>Compare all fields except ID. Keep the first row in each of four matching pairs and log both IDs.</li>
+<li>Export the clean CSV and reload it to check every value. The remaining gaps cover 2,587 directors and 287 countries.</li></ol>
+<p>All ten columns survived export. The four removed IDs were s5965, s5966, s5967 and s6530. The remaining dates parsed successfully and all nine descriptive fields were checked for repeat records.</p><br><div class="links"><a href="Task_1/netflix_clean.csv">Clean data</a> · <a href="Task_1/duplicate_log.csv">Duplicate log</a> · <a href="Task_1/quality_checks.csv">Quality checks</a></div></section>
+<section id="mix"><small>02 / CONTENT MIX</small><h2>Movies account for seven in ten titles</h2>
+<div class="legend"><b>Movies · 6,123 (69.69%)</b><b>TV shows · 2,663 (30.31%)</b></div>
+<div class="track mix"><i style="width:69.69%"></i><i style="width:30.31%"></i></div>
+<div class="stats"><div><strong>8,786</strong>Titles in the catalog</div><div><strong>2.30</strong>Movies per TV show</div><div><strong>3,460</strong>More movies than shows</div></div>
+<h3>How the shares compare</h3><p>Divide each format count by 8,786. Movies lead by 39.38 percentage points. Each series counts once, regardless of season count.</p>
+<p>Use this mix as a baseline when reviewing homepage exposure. Compare the share of impressions each format receives with its catalog share, then check how often an impression leads to playback.</p></section>
+<article><section id="geo"><small>03 / COUNTRY</small><h2>Top ten country labels</h2><p class="legend"><b>■ Movies</b><b>■ TV shows</b></p><div id="countries"></div>
+<p>The United States, India and the United Kingdom lead the 8,499 titles with a country recorded. The file gives one country per title. The top three account for 4,934 titles, or 58.05% of known credits. Verify credits before using this ranking for sourcing decisions. It cannot establish streaming availability by market.</p></section>
+<section id="trend"><small>04 / RELEASE YEAR</small><h2>Titles by release year</h2><p class="legend"><b>■ Movies</b><b>■ TV shows</b></p><div id="years"></div>
+<p>From 2016 to 2017 the count grew 14.32%, then another 11.07% in 2018. Counts peaked at 1,144 in 2018, then fell 10.05% in 2019 and 7.39% in 2020. TV shows grew from 378 to 436 over those two years as movies fell from 766 to 517.</p><p>2021 is partial. These figures group titles in the snapshot by original release year. Annual Netflix production may differ.</p></section></article>
+<section id="audience"><small>05 / AUDIENCE</small><h2>Ratings and genres by format</h2>
+<label>Show <select id="format"><option>All titles</option><option>Movies</option><option>TV shows</option></select></label> &nbsp; <button id="more">Show all categories</button>
+<p class="legend"><b>■ Movies</b><b>■ TV shows</b></p>
+<article><div><h3>Ratings</h3><div id="ratings"></div></div><div><h3>Genre labels</h3><div id="genres"></div></div></article>
+<p>Bars show title counts relative to the largest category in each chart. A title can have several genre labels. Hover over a bar for the breakdown.</p>
+<p>TV-MA leads both formats, covering 42.92% of shows and 33.66% of movies. International Movies leads with 2,751 titles, followed by Dramas (2,423) and Comedies (1,673).</p></section>
+<section id="brief"><small>06 / BUSINESS INSIGHTS</small><h2>Catalog additions peaked a year after releases</h2>
+<p class="legend"><b>■ Movies</b><b>■ TV shows</b></p><div id="added"></div>
+<p>Of the titles in this snapshot, 2,013 joined Netflix in 2019. That fell to 1,879 in 2020 as movie additions fell by 138 and series additions grew by four. The 2021 data ends in September.</p>
+<div class="stats"><div><strong>1,837</strong>Movies under 90 minutes</div><div><strong>1,790</strong>Single-season shows</div></div><h3>What to test next</h3>
+<p>Movies have a median runtime of 98 minutes. The median TV show has one season. Title counts alone cannot tell us how much time viewers spend with each format.</p>
+<ul><li><strong>Discovery.</strong> Test separate movie and series rows for international content. Compare starts per impression by format, given that 44.93% of movies and 50.62% of shows carry their respective international label.</li>
+<li><strong>Audience fit.</strong> Test clearer maturity filters on series pages, where TV-MA is more common. Track successful searches by selected rating.</li>
+<li><strong>Data quality.</strong> Verify country labels and recover missing director credits before ranking creators. Director names are missing for 2,414 of 2,663 shows.</li></ul>
+The dataset contains no viewing, cost or revenue data. These tests require additional metrics before making investment decisions.</section>
+<footer>Source · Dataset.csv &nbsp; / &nbsp; <a href="analysis.py">Python analysis</a> · <a href="Task_3/country_rankings.csv">All countries</a> · <a href="Task_4/release_trends.csv">All years</a> · <a href="Task_5/ratings.csv">Ratings</a> · <a href="Task_5/genres.csv">Genres</a></footer></main>
+<script>
+const tables=DATA_HERE;
+const el=id=>document.getElementById(id);
+let full=false;
+function draw(id,filter=0){
+ let rows=Object.entries(tables[id]).map(([k,[a,b]])=>[k,filter===2?0:a,filter===1?0:b]);
+ if(id==='added') rows=rows.slice(-6);
+ else if(id==='years') rows=rows.slice(-10);
+ else rows=rows.filter(r=>r[1]+r[2]).sort((a,b)=>b[1]+b[2]-a[1]-a[2]).slice(0,id==='countries'?10:full?100:7);
+ const max=Math.max(...rows.map(r=>r[1]+r[2]));
+ el(id).innerHTML=rows.map(([k,a,b])=>`<div class="row" title="${a} movies, ${b} TV shows"><span>${k}</span><div class="track"><i style="width:${100*a/max}%"></i><i style="width:${100*b/max}%"></i></div><b>${(a+b).toLocaleString('en-US')}</b></div>`).join('');
+}
+function update(){for(const key of ['ratings','genres'])draw(key,el('format').selectedIndex)}
+el('format').onchange=update;
+el('more').onclick=()=>{full=!full;el('more').textContent=full?'Show top seven':'Show all categories';update()};
+draw('added');draw('countries');draw('years');update();
+</script></html>
+
